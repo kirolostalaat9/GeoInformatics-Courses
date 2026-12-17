@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSciJ-aOyNd2Pc048vkPRbBoOZD7C-7aVlBmIGTjf0hWawkqLQ/viewform?usp=header';
-var TEL = '+20 103 314 3345', TEL_LINK = 'tel:+201033143345';
+var TEL = '+20 103 314 3345', TEL_LINK = 'tel:+201033143345', WHATSAPP = 'https://wa.me/201033143345';
 var MAIL = 'hr@geoinformatics-for-information-systems.com', WEB = 'www.geoinformatics-for-information-systems.com';
 
 var T = {
@@ -20,7 +20,7 @@ en: {
   helpT: 'Not sure where to start?', helpP: 'Tell us about your background and the training team will suggest a course.', helpB: 'Contact us',
   coursesT: 'Training courses', coursesP: 'Twelve courses in GIS, remote sensing, web mapping and automation. Most start from GIS Core Techniques.', all: 'All courses', filter: 'Filter by track',
   learn: 'What you will learn', content: 'Course content', project: 'Practical project', audience: 'Who should attend', scope: 'Course scope',
-  duration: 'Duration', prereq: 'Prerequisites', tools: 'Tools', regThis: 'Register for this course', call: 'Call', next: 'What to take next', more: 'More in ',
+  duration: 'Duration', prereq: 'Prerequisites', tools: 'Tools', regThis: 'Register for this course', whatsapp: 'WhatsApp', waMsg: 'Hello, I would like to ask about this course: ', next: 'What to take next', more: 'More in ',
   days: function (n) { return n + ' days'; }, hours: function (n) { return n + ' hours'; }, thours: function (n) { return n + ' training hours'; }, sep: ', ',
   soon: 'Coming soon', tba: 'To be announced', soonP: 'Contact the training team to hear when dates and the syllabus are published.', noPre: 'No prerequisites', basic: 'Basic GIS knowledge', after: 'After ',
   contactT: 'Contact us', contactP: 'Ask about dates, group training or which course fits you.', phone: 'Phone', email: 'Email', website: 'Website', address: 'Address', regT: 'Register online', regP: 'Registration takes place through our online form. The training team will contact you about dates.', openForm: 'Open registration form',
@@ -40,7 +40,7 @@ ar: {
   helpT: 'لا تعرف من أين تبدأ؟', helpP: 'حدّثنا عن خلفيتك وسيقترح عليك فريق التدريب الدورة المناسبة.', helpB: 'تواصل معنا',
   coursesT: 'الدورات التدريبية', coursesP: 'اثنتا عشرة دورة في نظم المعلومات الجغرافية والاستشعار عن بعد وخرائط الويب والأتمتة. يبدأ معظمها من دورة تقنيات GIS الأساسية.', all: 'كل الدورات', filter: 'تصفية حسب المسار',
   learn: 'ماذا ستتعلم', content: 'محتوى الدورة', project: 'المشروع العملي', audience: 'الفئة المستهدفة', scope: 'نطاق الدورة',
-  duration: 'المدة', prereq: 'المتطلبات السابقة', tools: 'الأدوات', regThis: 'سجّل في هذه الدورة', call: 'اتصل', next: 'الخطوة التالية', more: 'دورات أخرى في ',
+  duration: 'المدة', prereq: 'المتطلبات السابقة', tools: 'الأدوات', regThis: 'سجّل في هذه الدورة', whatsapp: 'واتساب', waMsg: 'مرحبًا، أود الاستفسار عن دورة: ', next: 'الخطوة التالية', more: 'دورات أخرى في ',
   days: function (n) { return n + ' أيام'; }, hours: function (n) { return n + ' ساعة'; }, thours: function (n) { return n + ' ساعة تدريبية'; }, sep: '، ',
   soon: 'قريبًا', tba: 'يُعلن لاحقًا', soonP: 'تواصل مع فريق التدريب لمعرفة موعد نشر المواعيد والمنهج.', noPre: 'لا توجد متطلبات سابقة', basic: 'معرفة أساسية بـ GIS', after: 'بعد ',
   contactT: 'تواصل معنا', contactP: 'اسأل عن المواعيد أو التدريب الجماعي أو الدورة المناسبة لك.', phone: 'الهاتف', email: 'البريد الإلكتروني', website: 'الموقع الإلكتروني', address: 'العنوان', regT: 'سجّل عبر الإنترنت', regP: 'يتم التسجيل من خلال نموذج إلكتروني، وسيتواصل معك فريق التدريب بشأن المواعيد.', openForm: 'افتح نموذج التسجيل',
@@ -157,7 +157,7 @@ function course(id) {
   var box = function (a, b) { return b ? '<section class="pj"><h2>' + a + '</h2><p>' + esc(b) + '</p></section>' : ''; };
   var main = (x.outcomes ? '<section><h2>' + t.learn + '</h2><ul class="og">' + x.outcomes.map(function (o) { return '<li>' + svgI('M4 12.5l5.2 5.2L20 7') + '<span>' + esc(o) + '</span></li>'; }).join('') + '</ul></section>' : '') +
     '<section><h2>' + t.content + '</h2><ol class="mods">' + c.modules.map(function (m, i) { return '<li><span class="mn">' + (i + 1) + '</span><div><h3>' + esc(m[lang]) + '</h3>' + (m.topics ? '<p dir="ltr" lang="en">' + esc(m.topics) + '</p>' : '') + '</div></li>'; }).join('') + '</ol></section>' + box(t.audience, x.audience) + box(t.scope, x.scope) + box(t.project, x.project);
-  var side = '<aside class="side"><dl><div><dt>' + t.duration + '</dt><dd class="big">' + t.days(c.days) + '</dd><dd>' + t.thours(c.hours) + '</dd></div><div><dt>' + t.prereq + '</dt>' + c.after.map(function (a) { return '<dd><a href="#/course/' + a + '">' + esc(by(a)[lang].title) + '</a></dd>'; }).join('') + (x.needs ? '<dd>' + esc(x.needs) + '</dd>' : '') + '</div>' + (c.tools ? '<div><dt>' + t.tools + '</dt><dd dir="ltr">' + esc(c.tools) + '</dd></div>' : '') + '</dl>' + form(t.regThis) + '<a class="btn o" href="' + TEL_LINK + '">' + t.call + ' <bdi dir="ltr">' + TEL + '</bdi></a></aside>';
+  var side = '<aside class="side"><dl><div><dt>' + t.duration + '</dt><dd class="big">' + t.days(c.days) + '</dd><dd>' + t.thours(c.hours) + '</dd></div><div><dt>' + t.prereq + '</dt>' + c.after.map(function (a) { return '<dd><a href="#/course/' + a + '">' + esc(by(a)[lang].title) + '</a></dd>'; }).join('') + (x.needs ? '<dd>' + esc(x.needs) + '</dd>' : '') + '</div>' + (c.tools ? '<div><dt>' + t.tools + '</dt><dd dir="ltr">' + esc(c.tools) + '</dd></div>' : '') + '</dl>' + form(t.regThis) + '<a class="btn o" href="' + WHATSAPP + '?text=' + encodeURIComponent(t.waMsg + x.title) + '" target="_blank" rel="noopener">' + t.whatsapp + ' <bdi dir="ltr">' + TEL + '</bdi><span class="sr"> (' + t.newTab + ')</span></a></aside>';
   return hd + '<div class="wrap body t-' + c.track + '"><div class="main">' + main + '</div>' + side + '</div>' + rel;
 }
 function paths() { return top(t.pathsT, t.pathsLead) + '<div class="wrap pl">' + PATHS.map(function (p, i) { return '<section class="cp t-' + p.c + '" id="path-' + (i + 1) + '"><div><h2>' + p[lang][0] + '</h2><p>' + p[lang][1] + '</p></div><ul>' + p.list.map(row).join('') + '</ul></section>'; }).join('') + '</div>' + cta(); }
